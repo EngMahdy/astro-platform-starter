@@ -1,0 +1,78 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Markdown from '../../components/Markdown.astro';
+import {
+  parallelWorld,
+  liveInParallelWorld,
+  seeWithoutConsideration,
+  allEqual,
+} from '../../parallel-world/world';
+
+const world = liveInParallelWorld(
+  parallelWorld,
+  'كيف نعيش معاً؟',
+  'بشفافية، بلا اعتبارات، والكل سواسية'
+);
+
+const intro = `
+هذا **العالم الموازي** بلغة الكود — مو عالمنا، ومو اختراق.
+
+الكود هنا **يصف** رؤية: الجمال، الصفاء، المكشوفية، المساواة، وسلطة لا وجود لها.
+`;
+
+const codeSample = `\`\`\`js
+// كل شيء Transparent — لا أسرار في البيانات
+// type Transparent<T> = Readonly<{ ... }>
+
+// لا سلطة — النوع نفسه ممنوع
+// type Authority = never;
+
+// لا اعتبارات — نرى الشخص كما هو
+seeWithoutConsideration(person);
+
+// الكل سواسية
+allEqual(people); // true في العالم الموازي
+\`\`\``;
+---
+
+<Layout title="العالم الموازي">
+    <article class="max-w-3xl mx-auto" dir="rtl" lang="ar">
+        <h1 class="mb-6 text-3xl font-bold">العالم الموازي — بلغة الأكواد</h1>
+        <Markdown content={intro} class="mb-8 text-lg leading-relaxed" />
+        <Markdown content={codeSample} class="mb-8" />
+
+        <section class="mb-8 rounded-lg border border-white/10 bg-white/5 p-6">
+            <h2 class="mb-4 text-xl font-semibold">سكان العالم ({world.people.length})</h2>
+            <ul class="space-y-2">
+                {
+                    world.people.map((p) => (
+                        <li class="font-mono text-sm">
+                            {seeWithoutConsideration(p).name} — {p.heart}
+                        </li>
+                    ))
+                }
+            </ul>
+            <p class="mt-4 text-sm opacity-80">
+                allEqual: {allEqual(world.people) ? 'نعم — الكل سواسية' : 'لا'}
+            </p>
+        </section>
+
+        <section class="rounded-lg border border-white/10 bg-white/5 p-6">
+            <h2 class="mb-4 text-xl font-semibold">قرار مفتوح</h2>
+            {
+                world.decisions.map((d) => (
+                    <div class="space-y-2 font-mono text-sm">
+                        <p>السؤال: {d.question}</p>
+                        <p>النتيجة: {d.outcome}</p>
+                        <p>الأصوات: {d.voices.length} — الجميع شفافون</p>
+                    </div>
+                ))
+            }
+        </section>
+
+        <p class="mt-8 text-sm opacity-70">
+            المصدر:
+            <code class="text-xs">src/parallel-world/world.ts</code>
+        </p>
+    </article>
+</Layout>
